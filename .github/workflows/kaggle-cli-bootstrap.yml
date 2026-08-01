@@ -1,0 +1,52 @@
+name: Kaggle CLI Bootstrap Artifact
+
+on:
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-wheelhouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Build official Kaggle CLI wheelhouse
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip wheel
+          mkdir -p wheelhouse
+          python -m pip wheel --wheel-dir wheelhouse 'kaggle==2.2.4'
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib
+
+          root = Path('wheelhouse')
+          files = sorted(p for p in root.iterdir() if p.is_file())
+          assert any(p.name.startswith('kaggle-2.2.4-') for p in files), files
+          assert any(p.name.startswith('kagglesdk-') for p in files), files
+
+          lines = []
+          for path in files:
+              digest = hashlib.sha256(path.read_bytes()).hexdigest()
+              lines.append(f'{digest}  {path.name}')
+          (root / 'SHA256SUMS').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+          print('\n'.join(path.name for path in files))
+          PY
+
+      - name: Upload wheelhouse
+        uses: actions/upload-artifact@v4
+        with:
+          name: kaggle-cli-2.2.4-wheelhouse
+          path: wheelhouse/
+          if-no-files-found: error
+          retention-days: 1
