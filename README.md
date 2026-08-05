@@ -28,11 +28,13 @@
 - [`docs/MULTILINGUAL_AND_REGIONAL.md`](docs/MULTILINGUAL_AND_REGIONAL.md) — 国別・母語別・関西対応
 - [`docs/UX_AND_RETENTION.md`](docs/UX_AND_RETENTION.md) — UIと毎日開く構造
 - [`docs/VOICE_AND_HUMAN_REVIEW.md`](docs/VOICE_AND_HUMAN_REVIEW.md) — 音声、イントネーション、人間裁定
+- [`docs/DATASET_AND_EVALUATION.md`](docs/DATASET_AND_EVALUATION.md) — 教師データと評価標準
 - [`docs/IMPLEMENTATION_GUARDRAILS.md`](docs/IMPLEMENTATION_GUARDRAILS.md) — 実装上の注意
 - [`docs/ROADMAP_AND_ACCEPTANCE.md`](docs/ROADMAP_AND_ACCEPTANCE.md) — 実装順と受入条件
 - [`schemas/conversation_episode.schema.json`](schemas/conversation_episode.schema.json) — 教師データの中核
 - [`schemas/learner_state.schema.json`](schemas/learner_state.schema.json) — 学習者理解モデル
 - [`schemas/language_pack.schema.json`](schemas/language_pack.schema.json) — 国・母語別パック
+- [`data/examples/daijoubu_offer_decline.ja-id.json`](data/examples/daijoubu_offer_decline.ja-id.json) — 文脈で意味が変わる実例
 - [`AGENTS.md`](AGENTS.md) — 実装AI向け統制指示
 
 ## Initial market wedge
@@ -46,6 +48,25 @@
 - 形式: iPhone Safari優先のPWA、文字入力中心、音声併用
 
 設計自体は言語パック、地域パック、会社パックを差し替えて各国・全国へ展開できる。
+
+## Teacher-data ambition
+
+このリポジトリのデータは、一般的な対訳や例文集ではなく、次を含む日本語AI教師データを目指す。
+
+```text
+会話前状態
+→ 発話
+→ 声・間・非言語
+→ 意味候補
+→ 判断根拠
+→ 期待行動
+→ 誤解結果
+→ 安全な聞き返し
+→ 母語説明
+→ 地域・会社差
+```
+
+人間確認、出所、同意、対照例、評価証拠が揃ったものだけをGoldへ昇格する。
 
 ## Status
 
