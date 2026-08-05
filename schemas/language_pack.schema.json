@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/language_pack.schema.json",
+  "title": "LanguagePack",
+  "type": "object",
+  "required": [
+    "pack_id",
+    "version",
+    "native_locale",
+    "target_locale",
+    "status",
+    "writing_system",
+    "contrast_map",
+    "explanation_templates",
+    "review"
+  ],
+  "properties": {
+    "pack_id": {"type": "string"},
+    "version": {"type": "string"},
+    "native_locale": {"type": "string"},
+    "target_locale": {"const": "ja-JP"},
+    "status": {"enum": ["DRAFT", "BETA_NATIVE_REVIEWED", "PRODUCTION", "DEPRECATED"]},
+    "writing_system": {
+      "type": "object",
+      "required": ["name", "segmentation_policy", "romanization_policy"],
+      "properties": {
+        "name": {"type": "string"},
+        "segmentation_policy": {"type": "string"},
+        "romanization_policy": {"type": "string"},
+        "furigana_policy": {"type": "string"},
+        "font_or_layout_notes": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "contrast_map": {
+      "type": "object",
+      "required": ["phonology", "word_order", "grammar", "pragmatics"],
+      "properties": {
+        "phonology": {"type": "array", "items": {"$ref": "#/$defs/contrastItem"}},
+        "word_order": {"type": "array", "items": {"$ref": "#/$defs/contrastItem"}},
+        "grammar": {"type": "array", "items": {"$ref": "#/$defs/contrastItem"}},
+        "pragmatics": {"type": "array", "items": {"$ref": "#/$defs/contrastItem"}},
+        "politeness": {"type": "array", "items": {"$ref": "#/$defs/contrastItem"}},
+        "ellipsis": {"type": "array", "items": {"$ref": "#/$defs/contrastItem"}}
+      },
+      "additionalProperties": false
+    },
+    "common_transfer_errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["error_id", "description", "cause", "repair_strategy"],
+        "properties": {
+          "error_id": {"type": "string"},
+          "description": {"type": "string"},
+          "cause": {"type": "string"},
+          "repair_strategy": {"type": "string"},
+          "example_episode_ids": {"type": "array", "items": {"type": "string"}}
+        },
+        "additionalProperties": false
+      }
+    },
+    "explanation_templates": {
+      "type": "object",
+      "required": ["literal_mapping", "natural_translation", "structure_explanation", "teach_back_prompt"],
+      "properties": {
+        "literal_mapping": {"type": "string"},
+        "natural_translation": {"type": "string"},
+        "structure_explanation": {"type": "string"},
+        "contrast_explanation": {"type": "string"},
+        "teach_back_prompt": {"type": "string"},
+        "safe_clarification_template": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "cultural_notes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["note_id", "text", "scope", "confidence"],
+        "properties": {
+          "note_id": {"type": "string"},
+          "text": {"type": "string"},
+          "scope": {"type": "string"},
+          "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+          "stereotype_risk_reviewed": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "review": {
+      "type": "object",
+      "required": ["reviewer_ids", "reviewed_at", "known_limitations"],
+      "properties": {
+        "reviewer_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "reviewed_at": {"type": "string", "format": "date-time"},
+        "known_limitations": {"type": "array", "items": {"type": "string"}},
+        "source_refs": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "contrastItem": {
+      "type": "object",
+      "required": ["concept_id", "japanese_pattern", "native_mapping", "difference", "teaching_strategy"],
+      "properties": {
+        "concept_id": {"type": "string"},
+        "japanese_pattern": {"type": "string"},
+        "native_mapping": {"type": "string"},
+        "difference": {"type": "string"},
+        "teaching_strategy": {"type": "string"},
+        "episode_ids": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
