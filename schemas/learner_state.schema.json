@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/learner_state.schema.json",
+  "title": "LearnerState",
+  "type": "object",
+  "required": ["learner_id", "version", "profile", "skills", "concepts", "learning_preferences", "updated_at"],
+  "properties": {
+    "learner_id": {"type": "string"},
+    "version": {"type": "string"},
+    "profile": {
+      "type": "object",
+      "required": ["native_locale", "target_region", "purpose"],
+      "properties": {
+        "native_locale": {"type": "string"},
+        "additional_locales": {"type": "array", "items": {"type": "string"}},
+        "target_region": {"type": "string"},
+        "arrival_date": {"type": ["string", "null"], "format": "date"},
+        "purpose": {"type": "array", "items": {"type": "string"}},
+        "occupation": {"type": ["string", "null"]},
+        "company_pack_id": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "skills": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["score", "confidence", "evidence_count"],
+        "properties": {
+          "score": {"type": "number", "minimum": 0, "maximum": 1},
+          "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+          "evidence_count": {"type": "integer", "minimum": 0},
+          "last_evaluated_at": {"type": ["string", "null"], "format": "date-time"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "concepts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "recognition",
+          "native_explanation",
+          "structure",
+          "nuance",
+          "guided_output",
+          "free_output",
+          "context_transfer",
+          "delayed_retention",
+          "self_confidence",
+          "evidence_count"
+        ],
+        "properties": {
+          "recognition": {"type": "number", "minimum": 0, "maximum": 1},
+          "native_explanation": {"type": "number", "minimum": 0, "maximum": 1},
+          "structure": {"type": "number", "minimum": 0, "maximum": 1},
+          "nuance": {"type": "number", "minimum": 0, "maximum": 1},
+          "guided_output": {"type": "number", "minimum": 0, "maximum": 1},
+          "free_output": {"type": "number", "minimum": 0, "maximum": 1},
+          "context_transfer": {"type": "number", "minimum": 0, "maximum": 1},
+          "delayed_retention": {"type": "number", "minimum": 0, "maximum": 1},
+          "self_confidence": {"type": "number", "minimum": 0, "maximum": 1},
+          "calibration_gap": {"type": "number", "minimum": -1, "maximum": 1},
+          "evidence_count": {"type": "integer", "minimum": 0},
+          "prerequisites": {"type": "array", "items": {"type": "string"}},
+          "next_review_at": {"type": ["string", "null"], "format": "date-time"},
+          "status": {"enum": ["UNKNOWN", "DIAGNOSING", "REPAIRING", "LEARNING", "TRANSFER_PENDING", "RETAINED"]}
+        },
+        "additionalProperties": false
+      }
+    },
+    "learning_preferences": {
+      "type": "object",
+      "properties": {
+        "native_language_mapping": {"type": "number", "minimum": 0, "maximum": 1},
+        "contrast_examples": {"type": "number", "minimum": 0, "maximum": 1},
+        "visual_sequence": {"type": "number", "minimum": 0, "maximum": 1},
+        "abstract_grammar": {"type": "number", "minimum": 0, "maximum": 1},
+        "workplace_scenarios": {"type": "number", "minimum": 0, "maximum": 1},
+        "audio_first": {"type": "number", "minimum": 0, "maximum": 1},
+        "preferred_session_minutes": {"type": "integer", "minimum": 1, "maximum": 60}
+      },
+      "additionalProperties": false
+    },
+    "recent_error_causes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["cause", "confidence", "evidence_refs"],
+        "properties": {
+          "cause": {"type": "string"},
+          "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+          "evidence_refs": {"type": "array", "items": {"type": "string"}}
+        },
+        "additionalProperties": false
+      }
+    },
+    "consents": {
+      "type": "object",
+      "properties": {
+        "voice_storage": {"type": "boolean"},
+        "voice_model_training": {"type": "boolean"},
+        "family_progress_sharing": {"type": "boolean"},
+        "company_document_processing": {"type": "boolean"},
+        "anonymized_research_use": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "updated_at": {"type": "string", "format": "date-time"}
+  },
+  "additionalProperties": false
+}
