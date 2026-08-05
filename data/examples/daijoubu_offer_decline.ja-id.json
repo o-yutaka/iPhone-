@@ -1,0 +1,147 @@
+{
+  "episode_id": "ja-osaka-convenience-daijoubu-offer-decline-001",
+  "version": "1.0.0",
+  "status": "MODEL_SYNTHETIC",
+  "risk_level": "LOW",
+  "locale_context": {
+    "learning_language": "ja-JP",
+    "learner_locale": "id-ID",
+    "region": "Kansai",
+    "city": "Osaka",
+    "company_pack_id": null
+  },
+  "scene": {
+    "location": "convenience_store_checkout",
+    "purpose": "decline_a_plastic_bag",
+    "urgency": "LOW",
+    "time_context": null
+  },
+  "participants": [
+    {
+      "participant_id": "clerk",
+      "role": "store_clerk",
+      "relationship": "service_staff_to_customer",
+      "goal": "confirm_whether_customer_needs_a_bag"
+    },
+    {
+      "participant_id": "learner",
+      "role": "customer",
+      "relationship": "customer_to_service_staff",
+      "goal": "decline_the_bag_politely"
+    }
+  ],
+  "turns": [
+    {
+      "turn_id": "t1",
+      "speaker_id": "clerk",
+      "text": "袋はいりますか？",
+      "audio_ref": null,
+      "prosody": {
+        "pitch_contour": "neutral_question",
+        "ending_movement": "RISING",
+        "speed": "NATURAL",
+        "volume": "NORMAL",
+        "pause_before_ms": 0,
+        "pause_after_ms": 250,
+        "emphasis": "袋"
+      },
+      "nonverbal": {
+        "gesture": "looks_toward_bag_area",
+        "facial_expression": "neutral_service_expression",
+        "gaze": "toward_customer"
+      }
+    },
+    {
+      "turn_id": "t2",
+      "speaker_id": "learner",
+      "text": "大丈夫です。",
+      "audio_ref": null,
+      "prosody": {
+        "pitch_contour": "gentle_fall",
+        "ending_movement": "FALLING",
+        "speed": "NATURAL",
+        "volume": "NORMAL",
+        "pause_before_ms": 150,
+        "pause_after_ms": 200,
+        "emphasis": null
+      },
+      "nonverbal": {
+        "gesture": "small_palm_out",
+        "facial_expression": "polite_smile",
+        "gaze": "toward_clerk"
+      }
+    }
+  ],
+  "target_utterance": {
+    "turn_id": "t2",
+    "surface_text": "大丈夫です。",
+    "literal_meaning": "Tidak apa-apa / saya baik-baik saja.",
+    "natural_native_meaning": "Tidak perlu kantong plastik.",
+    "speech_act": "DECLINE_OFFER",
+    "intent": "decline_the_offered_bag_without_sounding_harsh",
+    "force": 0.75,
+    "register": "polite_service_interaction",
+    "ellipsis": [
+      "袋は",
+      "いりません"
+    ],
+    "connective_role": null
+  },
+  "meaning_candidates": [
+    {
+      "candidate_id": "m1",
+      "meaning": "袋はいりません。",
+      "confidence": 0.96,
+      "evidence": [
+        "previous_turn_is_an_offer_or_need_check",
+        "small_palm_out_gesture",
+        "gentle_falling_ending",
+        "checkout_context"
+      ],
+      "counterevidence": [],
+      "expected_action": "clerk_does_not_prepare_a_bag",
+      "misunderstanding_consequence": "customer_may_receive_or_be_charged_for_an_unwanted_bag"
+    },
+    {
+      "candidate_id": "m2",
+      "meaning": "私は問題ありません。",
+      "confidence": 0.04,
+      "evidence": [
+        "dictionary_meaning_of_daijoubu"
+      ],
+      "counterevidence": [
+        "previous_turn_is_not_about_health_or_condition",
+        "gesture_indicates_decline"
+      ],
+      "expected_action": "unclear",
+      "misunderstanding_consequence": "clerk_may_ask_again"
+    }
+  ],
+  "selected_meaning_id": "m1",
+  "expected_action": "continue_checkout_without_a_bag",
+  "safe_clarification": "袋はいりません。",
+  "recommended_response": "袋はいりません。大丈夫です。",
+  "contrast_episode_ids": [
+    "ja-work-ability-daijoubu-001",
+    "ja-permission-daijoubu-001",
+    "ja-concern-hidden-daijoubu-001"
+  ],
+  "teaching_targets": [
+    "previous_turn_tracking",
+    "offer_vs_permission",
+    "pragmatic_decline",
+    "gesture_interpretation",
+    "expected_action_prediction",
+    "native_language_teach_back"
+  ],
+  "provenance": {
+    "source_type": "MODEL_GENERATED",
+    "source_id": "conversation-design-2026-08-05",
+    "source_version": "1",
+    "model_id": "design-draft",
+    "prompt_version": "conversation-v1",
+    "reviewer_ids": [],
+    "created_at": "2026-08-05T17:37:00+09:00",
+    "reviewed_at": null
+  }
+}
