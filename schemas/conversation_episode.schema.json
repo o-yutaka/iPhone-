@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/conversation_episode.schema.json",
+  "title": "ConversationEpisode",
+  "type": "object",
+  "required": [
+    "episode_id",
+    "version",
+    "status",
+    "locale_context",
+    "participants",
+    "turns",
+    "target_utterance",
+    "meaning_candidates",
+    "expected_action",
+    "provenance"
+  ],
+  "properties": {
+    "episode_id": {"type": "string", "minLength": 1},
+    "version": {"type": "string", "minLength": 1},
+    "status": {
+      "enum": [
+        "GOLD_HUMAN_VERIFIED",
+        "VERIFIED_SOURCE",
+        "OBSERVED_REAL_EPISODE",
+        "MODEL_SYNTHETIC",
+        "REJECTED"
+      ]
+    },
+    "risk_level": {"enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"]},
+    "locale_context": {
+      "type": "object",
+      "required": ["learning_language", "learner_locale", "region"],
+      "properties": {
+        "learning_language": {"const": "ja-JP"},
+        "learner_locale": {"type": "string"},
+        "region": {"type": "string"},
+        "city": {"type": ["string", "null"]},
+        "company_pack_id": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "scene": {
+      "type": "object",
+      "properties": {
+        "location": {"type": "string"},
+        "purpose": {"type": "string"},
+        "urgency": {"enum": ["LOW", "NORMAL", "HIGH", "EMERGENCY"]},
+        "time_context": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "participants": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["participant_id", "role"],
+        "properties": {
+          "participant_id": {"type": "string"},
+          "role": {"type": "string"},
+          "relationship": {"type": ["string", "null"]},
+          "goal": {"type": ["string", "null"]}
+        },
+        "additionalProperties": false
+      }
+    },
+    "turns": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["turn_id", "speaker_id", "text"],
+        "properties": {
+          "turn_id": {"type": "string"},
+          "speaker_id": {"type": "string"},
+          "text": {"type": "string"},
+          "audio_ref": {"type": ["string", "null"]},
+          "prosody": {
+            "type": ["object", "null"],
+            "properties": {
+              "pitch_contour": {"type": ["string", "null"]},
+              "ending_movement": {"enum": ["RISING", "FALLING", "LEVEL", "MIXED", "UNKNOWN"]},
+              "speed": {"enum": ["SLOW", "NATURAL", "FAST", "UNKNOWN"]},
+              "volume": {"enum": ["SOFT", "NORMAL", "LOUD", "UNKNOWN"]},
+              "pause_before_ms": {"type": ["integer", "null"], "minimum": 0},
+              "pause_after_ms": {"type": ["integer", "null"], "minimum": 0},
+              "emphasis": {"type": ["string", "null"]}
+            },
+            "additionalProperties": false
+          },
+          "nonverbal": {
+            "type": ["object", "null"],
+            "properties": {
+              "gesture": {"type": ["string", "null"]},
+              "facial_expression": {"type": ["string", "null"]},
+              "gaze": {"type": ["string", "null"]}
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "target_utterance": {
+      "type": "object",
+      "required": ["turn_id", "surface_text", "speech_act"],
+      "properties": {
+        "turn_id": {"type": "string"},
+        "surface_text": {"type": "string"},
+        "literal_meaning": {"type": ["string", "null"]},
+        "natural_native_meaning": {"type": ["string", "null"]},
+        "speech_act": {"type": "string"},
+        "intent": {"type": ["string", "null"]},
+        "force": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "register": {"type": ["string", "null"]},
+        "ellipsis": {"type": "array", "items": {"type": "string"}},
+        "connective_role": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "meaning_candidates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["candidate_id", "meaning", "confidence", "evidence", "expected_action"],
+        "properties": {
+          "candidate_id": {"type": "string"},
+          "meaning": {"type": "string"},
+          "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+          "evidence": {"type": "array", "items": {"type": "string"}},
+          "counterevidence": {"type": "array", "items": {"type": "string"}},
+          "expected_action": {"type": "string"},
+          "misunderstanding_consequence": {"type": ["string", "null"]}
+        },
+        "additionalProperties": false
+      }
+    },
+    "selected_meaning_id": {"type": ["string", "null"]},
+    "expected_action": {"type": "string"},
+    "safe_clarification": {"type": ["string", "null"]},
+    "recommended_response": {"type": ["string", "null"]},
+    "contrast_episode_ids": {"type": "array", "items": {"type": "string"}},
+    "teaching_targets": {"type": "array", "items": {"type": "string"}},
+    "provenance": {
+      "type": "object",
+      "required": ["source_type", "source_id", "created_at"],
+      "properties": {
+        "source_type": {
+          "enum": [
+            "OFFICIAL_SOURCE",
+            "COMPANY_SOURCE",
+            "HUMAN_AUTHORED",
+            "REAL_USER_EPISODE",
+            "MODEL_GENERATED"
+          ]
+        },
+        "source_id": {"type": "string"},
+        "source_version": {"type": ["string", "null"]},
+        "model_id": {"type": ["string", "null"]},
+        "prompt_version": {"type": ["string", "null"]},
+        "reviewer_ids": {"type": "array", "items": {"type": "string"}},
+        "created_at": {"type": "string", "format": "date-time"},
+        "reviewed_at": {"type": ["string", "null"], "format": "date-time"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
